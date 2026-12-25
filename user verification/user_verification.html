@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verify your email</title>
+    <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="verification.css">
+    <script src="verification.js" defer></script>
+</head>
+<body class="dimmed">
+    <main class="popup">
+        <section id="step">
+            <a class="close" href="../filter/search.html" aria-label="Close">✕</a>
+            <h1>Check your email</h1>
+            <p>We sent a 6-digit code to <span id="email">amina.kaci@univ.example</span></p>
+            <form id="verify" novalidate>
+                <div class="code">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                    <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                </div>
+                <p class="timer" id="timer">The code expires in 10:00</p>
+                <p class="error" id="error" role="alert" hidden></p>
+                <button class="btn primary" type="submit">Verify email</button>
+            </form>
+            <button class="link" id="resend" type="button" disabled>Resend code in 30 s</button>
+            <p class="muted">Wrong address? <button class="link quiet" id="change" type="button">Change email</button></p>
+            <form id="change-form" hidden>
+                <input type="email" id="new-email" aria-label="New email" placeholder="you@univ.example" required>
+                <button class="btn" type="submit">Send code</button>
+            </form>
+            <p class="demo">Demo code: 482913 (no real email is sent)</p>
+        </section>
+        <section id="verified" hidden>
+            <div class="tick" aria-hidden="true">✓</div>
+            <h1>Email verified</h1>
+            <p>An admin will now review your account.</p>
+            <a class="btn primary" href="../filter/search.html">Continue</a>
+        </section>
+    </main>
+</body>
+</html>

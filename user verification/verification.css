@@ -1,0 +1,23 @@
+body.dimmed { background: #6B6E74; align-items: center; justify-content: center; padding: 16px; }
+html[data-theme="dark"] body.dimmed { background: #05070B; }
+.popup p { margin: 0 0 16px; }
+.close { display: block; text-align: right; font-size: 20px; }
+.code { display: flex; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.code input { width: 56px; min-width: 0; height: 64px; padding: 0; text-align: center; font-size: 26px; font-weight: 700; }
+.code input:focus { border: 2px solid var(--black); outline: none; }
+.code.wrong input { border: 2px solid var(--red); }
+.timer, .muted { color: var(--gray); }
+.popup .error { margin-bottom: 12px; }
+.link { padding: 4px; font: inherit; font-weight: 600; color: var(--black); background: none; border: 0; cursor: pointer; }
+#resend { display: block; margin: 12px auto; }
+.link:disabled { cursor: default; }
+.quiet { font-weight: 400; color: var(--gray); }
+#change-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.popup .demo { margin: 0; color: var(--dark-red); font-size: 12px; font-weight: 700; }
+
+/* phone: bottom sheet */
+@media (max-width: 480px) {
+    body.dimmed { justify-content: flex-end; padding: 0; }
+    .popup { padding: 24px 16px; border-radius: 20px 20px 0 0; }
+    .code { gap: 8px; }
+}

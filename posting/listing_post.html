@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sell an item</title>
+    <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style-posting.css">
+    <script src="posting.js" defer></script>
+</head>
+<body>
+    <header class="nav">
+        <a class="brand" href="../filter/search.html"><img class="brand-mark logo-light" src="../assets/itc_logo.svg" alt="ITC logo" width="62" height="51"><img class="brand-mark logo-dark" src="../assets/itc_logo_dark.svg" alt="" aria-hidden="true" width="62" height="51"><span>Component Market</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="../filter/search.html">Home</a>
+            <a href="../filter/search.html">Browse parts</a>
+            <a href="#about">About us</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <img class="icon-moon" src="../assets/icon-moon.svg" alt="" width="21" height="21"><img class="icon-sun" src="../assets/icon-sun.svg" alt="" width="21" height="21">
+            </button>
+            <a class="btn" href="../user%20verification/user_verification.html">Log in</a>
+            <a class="btn" href="listing_post.html">Sell a part</a>
+        </div>
+    </header>
+    <main class="page">
+        <h1>Sell an item</h1>
+        <form class="card" id="sell" novalidate>
+            <label class="field">Photo (required)
+                <input type="file" id="Photo" accept="image/*" required>
+            </label>
+            <label class="field">Name (required)
+                <input type="text" id="Name" placeholder="Arduino Uno kit" required>
+            </label>
+            <label class="field">Category (required)
+                <select id="category" required>
+                    <option value="">Choose</option>
+                    <option>Books</option>
+                    <option>Electronics</option>
+                    <option>Clothes</option>
+                    <option>Supplies</option>
+                </select>
+            </label>
+            <fieldset>
+                <legend>Condition (required)</legend>
+                <div class="pills">
+                    <label class="pill"><input type="radio" name="condition" value="new" required><span>New</span></label>
+                    <label class="pill"><input type="radio" name="condition" value="like new" required><span>Like new</span></label>
+                    <label class="pill"><input type="radio" name="condition" value="good" required><span>Good</span></label>
+                    <label class="pill"><input type="radio" name="condition" value="fair" required><span>Fair</span></label>
+                </div>
+            </fieldset>
+            <label class="field">Price in DA (required, at least 500)
+                <input id="price" type="number" min="500" required>
+            </label>
+            <p class="error" id="error" role="alert" hidden></p>
+            <button class="btn primary" type="submit">Post item</button>
+        </form>
+        <dialog class="popup" id="done">
+            <div class="tick" aria-hidden="true">✓</div>
+            <h2>Listing ready</h2>
+            <p>All fields are valid. Nothing is sent yet because there is no server.</p>
+            <form method="dialog"><button class="btn primary">Continue</button></form>
+        </dialog>
+    </main>
+    <footer class="footer" id="about">
+        <div><strong>Component Market</strong><span>By the ITC club</span></div>
+        <div><strong>Market</strong><a href="../filter/search.html">Browse items</a><a href="listing_post.html">Sell an item</a><a href="../user%20verification/user_verification.html">Verify email</a></div>
+    </footer>
+</body>
+</html>

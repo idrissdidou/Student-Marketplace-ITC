@@ -1,0 +1,12 @@
+.page { max-width: 760px; }
+h1 { text-align: center; font-size: 32px; margin: 0 0 24px; }
+.card { display: flex; flex-direction: column; gap: 20px; padding: clamp(16px, 5vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.field, legend { font-size: 13px; font-weight: 600; }
+.field input, .field select { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; }
+.pills { display: flex; flex-wrap: wrap; gap: 12px; }
+.pill { position: relative; cursor: pointer; }
+.pill input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.pill span { display: flex; align-items: center; min-height: 46px; padding: 0 24px; font-weight: 600; border: 1px solid var(--black); border-radius: 10px; }
+.pill input:checked + span { color: var(--red); border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.pill input:focus-visible + span { outline: 3px solid #2F6FED; outline-offset: 2px; }
+.card > .btn { align-self: flex-end; }
