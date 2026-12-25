@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Messages</title>
+    <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="messages.css">
+    <script src="messages.js" defer></script>
+</head>
+<body>
+    <header class="nav">
+        <a class="brand" href="../filter/search.html"><img class="brand-mark logo-light" src="../assets/itc_logo.svg" alt="ITC logo" width="62" height="51"><img class="brand-mark logo-dark" src="../assets/itc_logo_dark.svg" alt="" aria-hidden="true" width="62" height="51"><span>Component Market</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="../filter/search.html">Home</a>
+            <a href="../filter/search.html">Browse parts</a>
+            <a href="#about">About us</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <img class="icon-moon" src="../assets/icon-moon.svg" alt="" width="21" height="21"><img class="icon-sun" src="../assets/icon-sun.svg" alt="" width="21" height="21">
+            </button>
+            <a class="btn" href="../user%20verification/user_verification.html">Log in</a>
+            <a class="btn" href="../posting/listing_post.html">Sell a part</a>
+        </div>
+    </header>
+
+    <main class="page messages-page">
+        <h1 class="messages-title">Messages</h1>
+        <p class="messages-subtitle">Talk to buyers and sellers about your listings.</p>
+
+        <div class="messenger">
+            <aside class="inbox" aria-label="Conversations">
+                <div class="inbox-head">
+                    <h2>Inbox</h2>
+                    <span class="new-pill" id="unread-pill">2 new</span>
+                </div>
+                <ul class="conversation-list" id="conversation-list"></ul>
+            </aside>
+
+            <section class="chat" aria-label="Conversation">
+                <header class="chat-head">
+                    <div class="chat-person">
+                        <span class="avatar tone-0" id="chat-avatar">AK</span>
+                        <div>
+                            <h2 id="chat-name">Amina Kaci</h2>
+                            <p id="chat-status">Online · replies quickly</p>
+                        </div>
+                    </div>
+                    <div class="listing-card">
+                        <div class="listing-thumb">No photo</div>
+                        <div class="listing-meta">
+                            <strong id="listing-title">Arduino Uno kit</strong>
+                            <span id="listing-price">3 200 DA</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="thread" id="thread" aria-live="polite" aria-label="Messages"></div>
+
+                <form class="composer" id="composer">
+                    <label class="visually-hidden" for="message-input">Write a message</label>
+                    <input id="message-input" type="text" placeholder="Write a message…" autocomplete="off" required>
+                    <button class="btn primary" type="submit">Send</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" id="about">
+        <div><strong>Component Market</strong><span>By the ITC club</span></div>
+        <div><strong>Market</strong><a href="../filter/search.html">Browse parts</a><a href="../posting/listing_post.html">Sell a part</a><a href="../user%20verification/user_verification.html">Verify email</a></div>
+    </footer>
+</body>
+</html>
