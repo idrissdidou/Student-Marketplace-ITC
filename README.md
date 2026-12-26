@@ -36,11 +36,6 @@ Open the folder in VS Code, install **Live Server**, right-click `index.html` an
 | `data/` | JSON data |
 | `assets/` | Logos, icons, shared navigation script |
 
-## Deployment (GitHub Pages)
-1. Open **Settings → Pages** in the repository.
-2. Source: **Deploy from a branch**.
-3. Select `main` and `/ (root)`, then **Save**.
-
 ## Team
 | Member | Responsibilities |
 |--------|------------------|
