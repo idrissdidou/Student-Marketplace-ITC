@@ -17,6 +17,12 @@ function card(item) {
         if (className) element.className = className
         link.append(element)
     })
+
+    const img = new Image()
+    img.alt = item.title
+    img.onload = () => link.querySelector(".photo").replaceChildren(img)
+    img.src = `assets/${encodeURIComponent(item.title)}.jpg`
+
     return link
 }
 
