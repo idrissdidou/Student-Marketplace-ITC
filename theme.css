@@ -1,12 +1,20 @@
 :root {
-    --red: #C8161D; --dark-red: #8E1015; --black: #161B22; --gray: #4A4F57;
-    --light: #F2F2F3; --line: #DCDCDF; --input-line: #8A8F97; --photo: #E6E7EA;
-    --surface: #FFFFFF; --on-red: #FFFFFF; --footer-bg: #161B22; --on-footer: #FFFFFF;
+    --red-100: #C8161D; --red-80: #A31218; --red-60: #E26A6F; --red-10: #FCEBEC;
+    --gray-100: #171A1F; --gray-70: #555B66; --gray-50: #858B96;
+    --gray-20: #E3E5E9; --gray-10: #EEF0F3; --gray-5: #F7F8FA;
+
+    --red: var(--red-100); --dark-red: var(--red-80);
+    --black: var(--gray-100); --gray: var(--gray-70);
+    --light: var(--gray-5); --line: var(--gray-20); --input-line: var(--gray-50);
+    --photo: var(--gray-10); --surface: #FFFFFF; --on-red: #FFFFFF;
+    --footer-bg: var(--gray-100); --on-footer: #FFFFFF;
 }
 html[data-theme="dark"] {
-    --red: #E32626; --dark-red: #FF6666; --black: #F2F2F3; --gray: #B4B9C2;
-    --light: #0F1318; --line: #2A313C; --input-line: #4C5665; --photo: #202833;
-    --surface: #1B212A; --on-red: #FFFFFF; --footer-bg: #080A0E; --on-footer: #E8EBF0;
+    --red: #F26166; --dark-red: #FF8589;
+    --black: #F1F3F5; --gray: #AEB4BE;
+    --light: #111418; --line: #2C3138; --input-line: #69717D;
+    --photo: #22272E; --surface: #1A1E24; --on-red: #111418;
+    --footer-bg: #0B0D10; --on-footer: #E6E8EB;
     color-scheme: dark;
 }
 * { box-sizing: border-box; }
