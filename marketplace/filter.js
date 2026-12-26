@@ -75,3 +75,11 @@ themeToggle?.addEventListener("click", () => {
     try { localStorage.setItem("theme", next) } catch (e) {}
     applyTheme(next)
 })
+
+boxes.forEach((box) => {
+    const title = box.querySelector("h2").textContent.trim()
+    const img = new Image()
+    img.alt = title
+    img.onload = () => box.querySelector(".photo").replaceChildren(img)
+    img.src = `../assets/${encodeURIComponent(title)}.jpg`
+})
