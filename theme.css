@@ -58,6 +58,10 @@ input, select { width: 100%; min-height: 44px; padding: 8px 14px; font: inherit;
 .btn:hover { background: var(--light); }
 .btn.primary { color: var(--on-red); background: var(--red); border-color: var(--red); }
 .btn.primary:hover { background: var(--dark-red); border-color: var(--dark-red); }
+html[data-theme="dark"] .btn { color: #F1F3F5; background: transparent; border-color: #4C535E; }
+html[data-theme="dark"] .btn:hover { background: #262C35; border-color: #69717D; }
+html[data-theme="dark"] .btn.primary { color: #FFFFFF; background: #D9363C; border-color: #D9363C; }
+html[data-theme="dark"] .btn.primary:hover { background: #C22A30; border-color: #C22A30; }
 
 :focus-visible { outline: 3px solid #2F6FED; outline-offset: 2px; }
 
