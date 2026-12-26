@@ -1,0 +1,11 @@
+h1 { margin: 0 0 6px; font-size: clamp(30px, 6vw, 50px); line-height: 1.15; }
+.lead { margin: 0 0 20px; font-size: 18px; color: var(--gray); }
+.hero { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero input { flex: 1 1 240px; width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 28px; }
+.chips .btn { border-radius: 22px; }
+.latest { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.item { display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.item h3 { margin: 0; font-size: 15px; }
+.item strong { font-size: 20px; color: var(--dark-red); }
+.photo { display: grid; place-items: center; height: 150px; background: var(--photo); color: var(--gray); border-radius: 8px; }

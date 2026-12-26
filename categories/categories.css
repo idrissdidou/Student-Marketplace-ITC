@@ -1,0 +1,6 @@
+.page { max-width: 860px; }
+.toolbar { display: flex; gap: 12px; }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+#list input { flex: 1; min-width: 160px; width: auto; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }

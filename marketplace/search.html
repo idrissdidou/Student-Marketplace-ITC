@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browse items</title>
+    <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="search.css">
+    <script src="filter.js" defer></script>
+</head>
+<body>
+    <header class="nav">
+        <a class="brand" href="../index.html"><img class="brand-mark logo-light" src="../assets/itc_logo.svg" alt="ITC logo" width="62" height="51"><img class="brand-mark logo-dark" src="../assets/itc_logo_dark.svg" alt="" aria-hidden="true" width="62" height="51"><span>Component Market</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="../index.html">Home</a>
+            <a href="../marketplace/search.html" aria-current="page">Browse parts</a>
+            <a href="../messages/messages.html">Messages</a>
+            <a href="../flags/flags.html" data-admin hidden>Flagged items</a>
+            <a href="../categories/categories.html" data-admin hidden>Categories</a>
+            <a href="#about">About us</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <img class="icon-moon" src="../assets/icon-moon.svg" alt="" width="21" height="21"><img class="icon-sun" src="../assets/icon-sun.svg" alt="" width="21" height="21">
+            </button>
+            <a class="btn" id="account" href="../login/login.html">Log in</a>
+            <a class="btn" href="../posting/listing_post.html">Sell a part</a>
+        </div>
+    </header>
+    <main class="page">
+        <h1 class="visually-hidden">Listings feed</h1>
+        <div class="toolbar">
+            <input id="search" type="search" placeholder="Search items…" aria-label="Search items">
+            <select id="sort" aria-label="Sort">
+                <option value="newest">Sort: Newest first</option>
+                <option value="price-l">Price: low to high</option>
+                <option value="price-h">Price: high to low</option>
+            </select>
+        </div>
+        <div class="layout">
+            <form class="filters" id="filters">
+                <fieldset>
+                <legend>Category</legend>
+                <label class="check"><input type="checkbox" name="category" value="Books">Books</label>
+                <label class="check"><input type="checkbox" name="category" value="Electronics">Electronics</label>
+                <label class="check"><input type="checkbox" name="category" value="Clothes">Clothes</label>
+                <label class="check"><input type="checkbox" name="category" value="Supplies">Supplies</label>
+                </fieldset>
+                <fieldset>
+                <legend>Price (DA)</legend>
+                <div class="range">
+                    <input name="min" type="number" min="0" placeholder="Min" aria-label="Minimum price">
+                    <input name="max" type="number" min="0" placeholder="Max" aria-label="Maximum price">
+                </div>
+                </fieldset>
+                <fieldset>
+                <legend>Condition</legend>
+                <label class="check"><input type="checkbox" name="condition" value="new">New</label>
+                <label class="check"><input type="checkbox" name="condition" value="like new">Like new</label>
+                <label class="check"><input type="checkbox" name="condition" value="good">Good</label>
+                <label class="check"><input type="checkbox" name="condition" value="fair">Fair</label>
+                </fieldset>
+                <button class="btn" type="reset">Clear all filters</button>
+            </form>
+            <section class="results">
+                <p class="count" id="count" aria-live="polite">6 items</p>
+                <p class="empty" id="empty" hidden>No items match these filters.</p>
+                <div class="items">
+                    <article class="box" data-price="2500" data-category="Electronics" data-condition="like new">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Casio fx-991 calculator</h2>
+                            <p class="category">Electronics</p>
+                            <div class="row"><strong class="price">2 500 DA</strong><span class="badge like-new">Like new</span></div>
+                        </div>
+                    </article>
+                    <article class="box" data-price="3200" data-category="Electronics" data-condition="good">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Arduino Uno kit</h2>
+                            <p class="category">Electronics</p>
+                            <div class="row"><strong class="price">3 200 DA</strong><span class="badge good">Good</span></div>
+                        </div>
+                    </article>
+                    <article class="box" data-price="4000" data-category="Electronics" data-condition="good">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Headphones</h2>
+                            <p class="category">Electronics</p>
+                            <div class="row"><strong class="price">4 000 DA</strong><span class="badge good">Good</span></div>
+                        </div>
+                    </article>
+                    <article class="box" data-price="1100" data-category="Supplies" data-condition="fair">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Desk lamp</h2>
+                            <p class="category">Supplies</p>
+                            <div class="row"><strong class="price">1 100 DA</strong><span class="badge fair">Fair</span></div>
+                        </div>
+                    </article>
+                    <article class="box" data-price="900" data-category="Clothes" data-condition="good">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Lab coat, size M</h2>
+                            <p class="category">Clothes</p>
+                            <div class="row"><strong class="price">900 DA</strong><span class="badge good">Good</span></div>
+                        </div>
+                    </article>
+                    <article class="box" data-price="800" data-category="Books" data-condition="like new">
+                        <div class="photo">No photo</div>
+                        <div class="info">
+                            <h2>Analysis 1 textbook</h2>
+                            <p class="category">Books</p>
+                            <div class="row"><strong class="price">800 DA</strong><span class="badge like-new">Like new</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer" id="about">
+        <div><strong>Component Market</strong><span>By the ITC club</span><span>Buy and sell parts safely on campus.</span></div>
+        <div><strong>Market</strong><a href="../marketplace/search.html" aria-current="page">Browse parts</a><a href="../posting/listing_post.html">Sell a part</a><a href="../messages/messages.html">Messages</a></div>
+        <div><strong>Account</strong><a href="../login/login.html">Log in</a><a href="../user%20verification/user_verification.html">Verify email</a></div>
+        <div data-admin hidden><strong>Admin</strong><a href="../flags/flags.html">Flagged items</a><a href="../categories/categories.html">Categories</a></div>
+    </footer>
+    <script src="../assets/nav.js"></script>
+</body>
+</html>

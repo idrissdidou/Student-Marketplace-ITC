@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "sellerId": 2,
+    "title": "Casio fx-991 calculator",
+    "price": 2500,
+    "categoryId": "Electronics",
+    "condition": "like new",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-19"
+  },
+  {
+    "id": 2,
+    "sellerId": 2,
+    "title": "Arduino Uno kit",
+    "price": 3200,
+    "categoryId": "Electronics",
+    "condition": "good",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-18"
+  },
+  {
+    "id": 3,
+    "sellerId": 2,
+    "title": "Headphones",
+    "price": 4000,
+    "categoryId": "Electronics",
+    "condition": "good",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-17"
+  },
+  {
+    "id": 4,
+    "sellerId": 2,
+    "title": "Desk lamp",
+    "price": 1100,
+    "categoryId": "Supplies",
+    "condition": "fair",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-16"
+  },
+  {
+    "id": 5,
+    "sellerId": 2,
+    "title": "Lab coat, size M",
+    "price": 900,
+    "categoryId": "Clothes",
+    "condition": "good",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-15"
+  },
+  {
+    "id": 6,
+    "sellerId": 2,
+    "title": "Analysis 1 textbook",
+    "price": 800,
+    "categoryId": "Books",
+    "condition": "like new",
+    "photos": [],
+    "status": "active",
+    "createdAt": "2026-12-14"
+  }
+]

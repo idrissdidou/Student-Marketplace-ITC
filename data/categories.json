@@ -1,0 +1,22 @@
+[
+  {
+    "id": "Books",
+    "name": "Books",
+    "active": true
+  },
+  {
+    "id": "Electronics",
+    "name": "Electronics",
+    "active": true
+  },
+  {
+    "id": "Clothes",
+    "name": "Clothes",
+    "active": true
+  },
+  {
+    "id": "Supplies",
+    "name": "Supplies",
+    "active": true
+  }
+]

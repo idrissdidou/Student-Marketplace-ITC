@@ -1,0 +1,6 @@
+.page { max-width: 520px; }
+h1 { text-align: center; font-size: 32px; margin: 0 0 24px; }
+.card { display: flex; flex-direction: column; gap: 20px; padding: clamp(16px, 5vw, 32px); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.field, legend { font-size: 13px; font-weight: 600; }
+.field input, .field select { display: block; margin-top: 8px; font-size: 15px; font-weight: 400; }
+.popup .btn { margin-top: 8px; }

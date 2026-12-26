@@ -1,0 +1,13 @@
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: 12px; text-align: left; border: 1px solid var(--line); }
+td .btn { margin: 2px 6px 2px 0; }
+.popup input { margin: 6px 0 12px; }
+.popup .btn { margin-top: 8px; }
+@media (max-width: 720px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody, tr, td { display: block; }
+    table { background: transparent; }
+    tr { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+    td { border: 0; padding: 6px 14px; }
+    td::before { content: attr(data-label) ": "; font-weight: 700; }
+}

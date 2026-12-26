@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "listingId": 4,
+    "reporterName": "Lina K.",
+    "reason": "Wrong photo",
+    "date": "2026-12-21",
+    "status": "open"
+  },
+  {
+    "id": 2,
+    "listingId": 4,
+    "reporterName": "Omar T.",
+    "reason": "Wrong photo",
+    "date": "2026-12-22",
+    "status": "open"
+  },
+  {
+    "id": 3,
+    "listingId": 3,
+    "reporterName": "Lina K.",
+    "reason": "Fake brand",
+    "date": "2026-12-20",
+    "status": "open"
+  },
+  {
+    "id": 4,
+    "listingId": 3,
+    "reporterName": "Omar T.",
+    "reason": "Fake brand",
+    "date": "2026-12-21",
+    "status": "open"
+  },
+  {
+    "id": 5,
+    "listingId": 3,
+    "reporterName": "Nour S.",
+    "reason": "Fake brand",
+    "date": "2026-12-23",
+    "status": "open"
+  }
+]

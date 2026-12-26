@@ -1,86 +1,58 @@
-// Front-end demo only: a real check has to happen on a server.
-const DEMO_CODE = "482913"
-const $ = (selector) => document.querySelector(selector)
-const code = $(".code")
-const digits = [...code.querySelectorAll("input")]
-const timer = $("#timer")
-const errorText = $("#error")
-const resend = $("#resend")
-let expiresAt, resendAt
+const emailForm = document.querySelector("#email-form")
+const codeForm = document.querySelector("#code-form")
+const email = document.querySelector("#email")
+const codeInput = document.querySelector("#code")
+const emailError = document.querySelector("#email-error")
+const codeError = document.querySelector("#code-error")
+let code = ""
 
-function showError(message) {
-    errorText.textContent = message
-    errorText.hidden = !message
-    code.classList.toggle("wrong", Boolean(message))
+function showError(element, message) {
+    element.textContent = message
+    element.hidden = !message
 }
 
-function newCode() {
-    expiresAt = Date.now() + 10 * 60 * 1000
-    resendAt = Date.now() + 30 * 1000
-    digits.forEach((input) => (input.value = ""))
-    showError("")
-    digits[0].focus()
-    tick()
-}
-
-function tick() {
-    const left = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000))
-    const wait = Math.max(0, Math.ceil((resendAt - Date.now()) / 1000))
-    const mm = String(Math.floor(left / 60)).padStart(2, "0")
-    const ss = String(left % 60).padStart(2, "0")
-    timer.textContent = left ? `The code expires in ${mm}:${ss}` : "The code has expired"
-    resend.disabled = wait > 0
-    resend.textContent = wait ? `Resend code in ${wait} s` : "Resend code"
-}
-
-// Spreads typed or pasted digits over the boxes, starting at one of them
-function fill(start, value) {
-    const chars = value.replace(/\D/g, "").slice(0, digits.length - start)
-    digits[start].value = ""
-    ;[...chars].forEach((char, i) => (digits[start + i].value = char))
-    if (chars) digits[Math.min(start + chars.length, digits.length - 1)].focus()
-}
-
-digits.forEach((input, i) => {
-    input.addEventListener("input", () => {
-        showError("")
-        fill(i, input.value)
-    })
-    input.addEventListener("focus", () => input.select())
-    input.addEventListener("keydown", (event) => {
-        if (event.key === "Backspace" && !input.value && i > 0) {
-            event.preventDefault()
-            digits[i - 1].value = ""
-            digits[i - 1].focus()
-        }
-    })
-    input.addEventListener("paste", (event) => {
-        event.preventDefault()
-        fill(i, event.clipboardData.getData("text"))
-    })
-})
-
-$("#verify").addEventListener("submit", (event) => {
+emailForm.addEventListener("submit", (event) => {
     event.preventDefault()
-    const entered = digits.map((input) => input.value).join("")
-    if (Date.now() >= expiresAt) return showError("That code has expired. Resend a new one.")
-    if (entered.length < 6) return showError("Enter all 6 digits.")
-    if (entered !== DEMO_CODE) return showError("That code is not correct. Try again.")
-    $("#step").hidden = true
-    $("#verified").hidden = false
+    if (!email.value || !email.checkValidity()) return showError(emailError, "Enter a valid email")
+    showError(emailError, "")
+    code = String(Math.floor(100000 + Math.random() * 900000))
+    document.querySelector("#demo").textContent = `Demo code for ${email.value}: ${code}`
+    emailForm.hidden = true
+    codeForm.hidden = false
+    codeInput.focus()
 })
 
-resend.addEventListener("click", newCode)
-$("#change").addEventListener("click", () => {
-    $("#change-form").hidden = false
-    $("#new-email").focus()
-})
-$("#change-form").addEventListener("submit", (event) => {
+codeForm.addEventListener("submit", (event) => {
     event.preventDefault()
-    $("#email").textContent = $("#new-email").value
-    $("#change-form").hidden = true
-    newCode()
+    if (codeInput.value.trim() !== code) return showError(codeError, "Wrong code. Try again.")
+    showError(codeError, "")
+    try { localStorage.setItem("verifiedEmail", email.value) } catch (e) {}
+    document.querySelector("#done").showModal()
 })
 
-setInterval(tick, 500)
-newCode()
+document.querySelector("#change").addEventListener("click", () => {
+    codeForm.reset()
+    showError(codeError, "")
+    codeForm.hidden = true
+    emailForm.hidden = false
+})
+
+// Theme toggle (persisted in localStorage; the head script applies it before paint)
+const themeToggle = document.querySelector(".theme-toggle")
+const root = document.documentElement
+
+function applyTheme(theme) {
+    root.dataset.theme = theme
+    if (!themeToggle) return
+    const dark = theme === "dark"
+    themeToggle.setAttribute("aria-pressed", String(dark))
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode")
+    themeToggle.title = dark ? "Switch to light mode" : "Switch to dark mode"
+}
+
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light")
+themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark"
+    try { localStorage.setItem("theme", next) } catch (e) {}
+    applyTheme(next)
+})

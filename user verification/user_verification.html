@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Verify your email</title>
+    <title>Verify email</title>
     <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -11,39 +11,56 @@
     <link rel="stylesheet" href="verification.css">
     <script src="verification.js" defer></script>
 </head>
-<body class="dimmed">
-    <main class="popup">
-        <section id="step">
-            <a class="close" href="../filter/search.html" aria-label="Close">✕</a>
-            <h1>Check your email</h1>
-            <p>We sent a 6-digit code to <span id="email">amina.kaci@univ.example</span></p>
-            <form id="verify" novalidate>
-                <div class="code">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
-                    <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
-                </div>
-                <p class="timer" id="timer">The code expires in 10:00</p>
-                <p class="error" id="error" role="alert" hidden></p>
-                <button class="btn primary" type="submit">Verify email</button>
-            </form>
-            <button class="link" id="resend" type="button" disabled>Resend code in 30 s</button>
-            <p class="muted">Wrong address? <button class="link quiet" id="change" type="button">Change email</button></p>
-            <form id="change-form" hidden>
-                <input type="email" id="new-email" aria-label="New email" placeholder="you@univ.example" required>
-                <button class="btn" type="submit">Send code</button>
-            </form>
-            <p class="demo">Demo code: 482913 (no real email is sent)</p>
-        </section>
-        <section id="verified" hidden>
+<body>
+    <header class="nav">
+        <a class="brand" href="../index.html"><img class="brand-mark logo-light" src="../assets/itc_logo.svg" alt="ITC logo" width="62" height="51"><img class="brand-mark logo-dark" src="../assets/itc_logo_dark.svg" alt="" aria-hidden="true" width="62" height="51"><span>Component Market</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="../index.html">Home</a>
+            <a href="../marketplace/search.html">Browse parts</a>
+            <a href="../messages/messages.html">Messages</a>
+            <a href="../flags/flags.html" data-admin hidden>Flagged items</a>
+            <a href="../categories/categories.html" data-admin hidden>Categories</a>
+            <a href="#about">About us</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <img class="icon-moon" src="../assets/icon-moon.svg" alt="" width="21" height="21"><img class="icon-sun" src="../assets/icon-sun.svg" alt="" width="21" height="21">
+            </button>
+            <a class="btn" id="account" href="../login/login.html">Log in</a>
+            <a class="btn" href="../posting/listing_post.html">Sell a part</a>
+        </div>
+    </header>
+    <main class="page">
+        <h1>Verify your email</h1>
+        <form class="card" id="email-form" novalidate>
+            <label class="field">Email
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </label>
+            <p class="error" id="email-error" role="alert" hidden></p>
+            <button class="btn primary" type="submit">Send code</button>
+        </form>
+        <form class="card" id="code-form" novalidate hidden>
+            <p id="demo" role="status"></p>
+            <label class="field">6-digit code
+                <input type="text" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+            </label>
+            <p class="error" id="code-error" role="alert" hidden></p>
+            <button class="btn primary" type="submit">Verify</button>
+            <button class="btn" type="button" id="change">Change email</button>
+        </form>
+        <dialog class="popup" id="done">
             <div class="tick" aria-hidden="true">✓</div>
-            <h1>Email verified</h1>
-            <p>An admin will now review your account.</p>
-            <a class="btn primary" href="../filter/search.html">Continue</a>
-        </section>
+            <h2>Email verified</h2>
+            <p>This is a simulation. No real email was sent.</p>
+            <a class="btn primary" href="../marketplace/search.html">Browse items</a>
+        </dialog>
     </main>
+    <footer class="footer" id="about">
+        <div><strong>Component Market</strong><span>By the ITC club</span><span>Buy and sell parts safely on campus.</span></div>
+        <div><strong>Market</strong><a href="../marketplace/search.html">Browse parts</a><a href="../posting/listing_post.html">Sell a part</a><a href="../messages/messages.html">Messages</a></div>
+        <div><strong>Account</strong><a href="../login/login.html">Log in</a><a href="../user%20verification/user_verification.html" aria-current="page">Verify email</a></div>
+        <div data-admin hidden><strong>Admin</strong><a href="../flags/flags.html">Flagged items</a><a href="../categories/categories.html">Categories</a></div>
+    </footer>
+    <script src="../assets/nav.js"></script>
 </body>
 </html>

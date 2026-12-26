@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@demo.dz",
+    "password": "admin123",
+    "role": "admin",
+    "verified": true
+  },
+  {
+    "id": 2,
+    "name": "Sara Student",
+    "email": "student@demo.dz",
+    "password": "student123",
+    "role": "user",
+    "verified": true
+  }
+]

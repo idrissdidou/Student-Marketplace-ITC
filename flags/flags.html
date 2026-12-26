@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flagged items</title>
+    <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="flags.css">
+    <script src="flags.js" defer></script>
+</head>
+<body>
+    <header class="nav">
+        <a class="brand" href="../index.html"><img class="brand-mark logo-light" src="../assets/itc_logo.svg" alt="ITC logo" width="62" height="51"><img class="brand-mark logo-dark" src="../assets/itc_logo_dark.svg" alt="" aria-hidden="true" width="62" height="51"><span>Component Market</span></a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="../index.html">Home</a>
+            <a href="../marketplace/search.html">Browse parts</a>
+            <a href="../messages/messages.html">Messages</a>
+            <a href="../flags/flags.html" data-admin hidden aria-current="page">Flagged items</a>
+            <a href="../categories/categories.html" data-admin hidden>Categories</a>
+            <a href="#about">About us</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+                <img class="icon-moon" src="../assets/icon-moon.svg" alt="" width="21" height="21"><img class="icon-sun" src="../assets/icon-sun.svg" alt="" width="21" height="21">
+            </button>
+            <a class="btn" id="account" href="../login/login.html">Log in</a>
+            <a class="btn" href="../posting/listing_post.html">Sell a part</a>
+        </div>
+    </header>
+    <main class="page">
+        <h1>Flagged items queue</h1>
+        <p id="status" role="status">Loading…</p>
+        <table id="table" hidden>
+            <thead><tr><th>Item</th><th>Reasons and reporters</th><th>Reports</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+        </table>
+        <dialog class="popup" id="confirm">
+            <h2 id="confirm-title">Remove item?</h2>
+            <form method="dialog" id="confirm-form">
+                <label id="reason-label">Reason for removing
+                    <input id="reason">
+                </label>
+                <p class="error" id="reason-error" role="alert" hidden>Enter a reason.</p>
+                <button class="btn primary" value="ok">Remove</button>
+                <button class="btn" value="cancel" formnovalidate>Cancel</button>
+            </form>
+        </dialog>
+    </main>
+    <footer class="footer" id="about">
+        <div><strong>Component Market</strong><span>By the ITC club</span><span>Buy and sell parts safely on campus.</span></div>
+        <div><strong>Market</strong><a href="../marketplace/search.html">Browse parts</a><a href="../posting/listing_post.html">Sell a part</a><a href="../messages/messages.html">Messages</a></div>
+        <div><strong>Account</strong><a href="../login/login.html">Log in</a><a href="../user%20verification/user_verification.html">Verify email</a></div>
+        <div data-admin hidden><strong>Admin</strong><a href="../flags/flags.html" aria-current="page">Flagged items</a><a href="../categories/categories.html">Categories</a></div>
+    </footer>
+    <script src="../assets/nav.js"></script>
+</body>
+</html>
