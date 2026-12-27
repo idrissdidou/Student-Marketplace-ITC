@@ -39,9 +39,8 @@ Open the folder in VS Code, install **Live Server**, right-click `index.html` an
 ## Team
 | Member | Responsibilities |
 |--------|------------------|
-| @Adel_dibs | Navigation, footer, theme, 404, access denied, JSON data, browser storage, roles |
-| @Abdelaziz | Listings feed, search, filters, item detail |
-| @idrissdidou | Landing, login/register, category manager, deployment, post listing, messages/offers, flagged items queue, user verification |
+| @Abdelaziz | Listings feed, search, filters, item detail, pages |
+| @idrissdidou | Landing, login/register, category manager, deployment, post listing, messages/offers, flagged items queue, user verification, pages logic |
 | @IBK | Web design, README |
 
 Demo project: authentication is front-end only and not secure. 
