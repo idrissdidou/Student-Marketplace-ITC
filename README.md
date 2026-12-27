@@ -36,7 +36,7 @@ These are a simulation. Never use a real password.
 | `flags/` | Admin: flagged items queue |
 | `categories/` | Admin: category manager |
 | `data/` | JSON demo data |
-| `assets/` | Logos, icons, shared `nav.js` |
+| `assets/` | Logos, icons, images, shared `nav.js` |
 
 ## Changes to the starting rules
 - The posting form requires a price of at least 500 DA.
@@ -51,7 +51,8 @@ These are a simulation. Never use a real password.
 - Messages page does not require login
 
 ## Members
-| Name | Role / pages |
+| Member | Responsibilities |
 |---|---|
-| _Name_ | Squad leader |
-| _Name_ | _Pages_ |
+| @Abdelaziz | Listings feed, search, filters, item detail, pages |
+| @idrissdidou | Landing, login/register, category manager, deployment, post listing, messages/offers, flagged items queue, user verification, page logic |
+| @IBK | Web design, README |
