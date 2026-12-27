@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>if (!localStorage.getItem("userId")) location.replace("../login/login.html?next=sell")</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sell an item</title>
     <script>try { const theme = localStorage.getItem("theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="style-posting.css">
     <script src="posting.js" defer></script>
 </head>

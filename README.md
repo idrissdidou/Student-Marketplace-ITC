@@ -1,47 +1,57 @@
-# Student Marketplace ITC
+# Component Market (Student Marketplace / Thrift)
 
-A front-end marketplace where students buy and sell items. Built with HTML, CSS and JavaScript. Data comes from JSON files and browser `localStorage`.
+ITC Frontend Team, Squad 3. A second-hand marketplace where students sell, find and negotiate items on campus.
+Frontend only: data comes from JSON files and changes are kept in the browser (`localStorage`).
 
-## Features
-- Landing page, login and light/dark theme
-- Listings with search and filters
-- Post a listing
-- Messages and offers
-- Student verification
-- Admin: flagged items queue and category manager
+- **Live site:** _add link_
+- **Design:** _add Stitch or Figma link_
+- **Inspiration board:** _add link_
 
-## Run locally
-```bash
-git clone https://github.com/idrissdidou/Student-Marketplace-ITC.git
-```
-Open the folder in VS Code, install **Live Server**, right-click `index.html` and choose **Open with Live Server**.
+## Screenshots
+_Add screenshots of the landing page, listings, posting and admin pages (phone and laptop)._
+
+## How to run
+1. Open the project folder in VS Code.
+2. Right-click `index.html` and choose **Open with Live Server**.
+
+Double-clicking the files will not work, because `fetch()` needs a server.
 
 ## Demo accounts
 | Role | Email | Password |
-|------|-------|----------|
+|---|---|---|
 | Admin | admin@demo.dz | admin123 |
 | Student | student@demo.dz | student123 |
 
-## Structure
+These are a simulation. Never use a real password.
+
+## Folders
 | Folder | Content |
-|--------|---------|
+|---|---|
 | `index.html` | Landing page |
-| `login/` | Login |
-| `marketplace/` | Listings, search, filters |
-| `posting/` | Post a listing |
-| `messages/` | Messages and offers |
-| `flags/` | Flagged items |
-| `categories/` | Category manager |
-| `user verification/` | User verification |
-| `data/` | JSON data |
-| `assets/` | Logos, icons, shared navigation script |
+| `marketplace/` | Listings with search, filters and sort |
+| `posting/` | Sell an item |
+| `messages/` | Conversations |
+| `login/` | Log in |
+| `user verification/` | Email check (simulated) |
+| `flags/` | Admin: flagged items queue |
+| `categories/` | Admin: category manager |
+| `data/` | JSON demo data |
+| `assets/` | Logos, icons, shared `nav.js` |
 
-## Team
-| Member | Responsibilities |
-|--------|------------------|
-| @Abdelaziz | Listings feed, search, filters, item detail, pages |
-| @idrissdidou | Landing, login/register, category manager, deployment, post listing, messages/offers, flagged items queue, user verification, pages logic |
-| @IBK | Web design, README |
+## Changes to the starting rules
+- The posting form requires a price of at least 500 DA.
 
-Demo project: authentication is front-end only and not secure. 
-we can use fire base for the back-end but you told us no back-end
+## Not done yet
+- Item detail page, register, offers (accept / decline) and report button
+- Admin user verification screen
+- "Page not found" screen
+- Marketplace cards, filters and posting form do not use the JSON data yet
+- New items are not saved
+- Admin changes to items do not show in the Marketplace
+- Messages page does not require login
+
+## Members
+| Name | Role / pages |
+|---|---|
+| _Name_ | Squad leader |
+| _Name_ | _Pages_ |
